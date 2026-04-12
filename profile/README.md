@@ -7,4 +7,5 @@ Our work spans AI-native platforms fitted to how teams actually work, and intell
 Queensland, Australia.
 
 **Web:** [ardorlabs.dev](https://ardorlabs.dev)
+
 **Email:** [hello@ardorlabs.dev](mailto:hello@ardorlabs.dev)
