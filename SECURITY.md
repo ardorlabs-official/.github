@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in any Ardor Labs repository, please report it responsibly.
 
-**Email:** [admin@ardorlabs.dev](mailto:admin@ardorlabs.dev)
+**Email:** [security@ardorlabs.dev](mailto:security@ardorlabs.dev)
 
 Include:
 
