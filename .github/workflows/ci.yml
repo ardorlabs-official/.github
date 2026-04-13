@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate markdown
+        run: |
+          echo "Checking for broken markdown..."
+          find . -name '*.md' -exec file {} \; | grep -v 'UTF-8\|ASCII\|empty' && exit 1 || true
+          echo "All files valid"
+
+  ci-gate:
+    needs: [validate]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Check CI results
+        run: |
+          if [[ "${{ join(needs.*.result) }}" =~ (failure|cancelled) ]]; then
+            echo "CI failed"
+            exit 1
+          fi
+          echo "CI passed"
